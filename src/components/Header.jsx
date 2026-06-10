@@ -1,92 +1,104 @@
 import React, { useState, useEffect } from 'react'
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid'
 import AnchorLink from 'react-anchor-link-smooth-scroll'
-import './projects/Project.css' // ✅ FIXED PATH
 
 const Header = () => {
   const [togle, settogle] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 100)
-    return () => clearTimeout(timer)
+    setLoaded(true)
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setScrolled(true)
+      } else {
+        setScrolled(false)
+      }
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   return (
-    <div
-      className={`sticky top-0 z-10 bg-gradient-to-r from-white via-pink-200 to-indigo-200 
-      flex justify-between items-center h-20 px-4 sm:px-10 lg:px-16
-      transition-all duration-700 ease-out
+    <header
+      className={`sticky top-0 z-50 transition-all duration-500 ease-out w-full
+      ${scrolled 
+        ? 'bg-cyber-dark/85 backdrop-blur-md border-b border-white/5 py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)]' 
+        : 'bg-transparent py-6'}
       ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}
     >
-      {/* Text Logo Instead of Image */}
-      <a href="#" className="max-sm:ml-4 font-bold text-lg sm:text-3xl bg-gradient-to-r from-pink-600 to-orange-500 bg-clip-text text-transparent font-poppins tracking-wide">
-        <p className='ye'>Vishnu</p>
-      </a>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+        {/* Neon Logo */}
+        <a href="#" className="font-display font-extrabold text-2xl tracking-wider hover:scale-105 transition-transform duration-300">
+          <span className="bg-gradient-to-r from-cyber-cyan via-purple-500 to-cyber-pink bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(168,85,247,0.4)]">
+            VISHNU
+          </span>
+        </a>
 
-      {/* Desktop Navigation */}
-      <div className="hidden sm:block">
-        <ul className="flex gap-8 font-poppins text-pink-600 items-center mt-2">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:block">
+          <ul className="flex gap-8 items-center font-display text-sm font-medium tracking-wide">
+            {['Home', 'About', 'Skills', 'Projects'].map((item) => (
+              <li key={item} className="relative group">
+                <AnchorLink 
+                  className="text-gray-300 hover:text-white transition-colors duration-300 block py-1" 
+                  offset={item === 'Home' ? 0 : 80} 
+                  href={`#${item.toLowerCase()}`}
+                >
+                  {item}
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyber-cyan to-cyber-purple transition-all duration-300 group-hover:w-full"></span>
+                </AnchorLink>
+              </li>
+            ))}
 
-          <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-            <AnchorLink className='anchor-link' href='#home'>Home</AnchorLink>
-          </li>
+            <li>
+              <AnchorLink className="block" offset={80} href="#contact">
+                <button
+                  className="relative group overflow-hidden bg-gradient-to-r from-cyber-purple to-cyber-pink px-6 py-2 rounded-full cursor-pointer text-white font-medium shadow-[0_0_15px_rgba(236,72,153,0.3)] hover:shadow-[0_0_25px_rgba(236,72,153,0.6)] transition-all duration-300"
+                >
+                  <span className="relative z-10">Connect</span>
+                  <span className="absolute inset-0 bg-gradient-to-r from-cyber-pink to-cyber-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full"></span>
+                </button>
+              </AnchorLink>
+            </li>
+          </ul>
+        </nav>
 
-          <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-            <AnchorLink className='anchor-link' offset={100} href='#about'>About</AnchorLink>
-          </li>
-
-          <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-            <AnchorLink className='anchor-link' offset={50} href='#skills'>Skills</AnchorLink>
-          </li>
-
-          <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-            <AnchorLink className='anchor-link' offset={50} href='#projects'>Projects</AnchorLink>
-          </li>
-
-          <li>
-            <AnchorLink className='anchor-link' offset={50} href='#contact'>
-              <button
-                className="bg-gradient-to-r from-pink-500 to-orange-500 
-                  hover:from-pink-700 hover:to-orange-600 
-                  px-6 py-1.5 rounded-2xl cursor-pointer text-white"
-              >
-                Connect
-              </button>
-            </AnchorLink>
-          </li>
-        </ul>
+        {/* Mobile Hamburger Button */}
+        <button
+          className="md:hidden text-gray-300 hover:text-white transition-colors p-2"
+          onClick={() => settogle(!togle)}
+          aria-label="Toggle menu"
+        >
+          {togle ? (
+            <XMarkIcon className="w-6 h-6" />
+          ) : (
+            <Bars3Icon className="w-6 h-6" />
+          )}
+        </button>
       </div>
 
       {/* Mobile Menu Overlay */}
       {togle && (
-        <div
-          className="absolute top-20 left-0 w-full bg-white/95 shadow-md sm:hidden 
-          transition-all duration-500 ease-in-out"
-        >
-          <ul className="flex flex-col gap-4 font-poppins text-pink-600 items-center py-6">
-            <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-              <AnchorLink className='anchor-link' offset={50} href='#home'>Home</AnchorLink>
-            </li>
-
-            <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-              <AnchorLink className='anchor-link' offset={50} href='#about'>About</AnchorLink>
-            </li>
-
-            <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-              <AnchorLink className='anchor-link' offset={50} href='#skills'>Skills</AnchorLink>
-            </li>
-
-            <li className="hover:text-orange-500 transition-colors duration-300 cursor-pointer">
-              <AnchorLink className='anchor-link' offset={50} href='#projects'>Projects</AnchorLink>
-            </li>
-
-            <li>
-              <AnchorLink className='anchor-link' offset={50} href='#contact'>
+        <div className="absolute top-full left-0 w-full glass-panel border-t border-white/5 py-6 shadow-2xl md:hidden animate-fade-in-down">
+          <ul className="flex flex-col gap-6 items-center font-display text-base font-semibold">
+            {['Home', 'About', 'Skills', 'Projects'].map((item) => (
+              <li key={item} className="w-full text-center">
+                <AnchorLink 
+                  onClick={() => settogle(false)}
+                  className="text-gray-300 hover:text-white block py-2" 
+                  offset={item === 'Home' ? 0 : 80} 
+                  href={`#${item.toLowerCase()}`}
+                >
+                  {item}
+                </AnchorLink>
+              </li>
+            ))}
+            <li className="w-full text-center pt-2">
+              <AnchorLink onClick={() => settogle(false)} offset={80} href="#contact" className="inline-block">
                 <button
-                  className="bg-gradient-to-r from-pink-500 to-orange-500 
-                    hover:from-pink-700 hover:to-orange-600 
-                    px-6 py-1.5 rounded-2xl cursor-pointer text-white"
+                  className="bg-gradient-to-r from-cyber-purple to-cyber-pink px-8 py-2.5 rounded-full text-white font-medium"
                 >
                   Connect
                 </button>
@@ -95,19 +107,7 @@ const Header = () => {
           </ul>
         </div>
       )}
-
-      {/* Hamburger / Close Button */}
-      <button
-        className="sm:hidden z-20"
-        onClick={() => settogle(!togle)}
-      >
-        {togle ? (
-          <XMarkIcon className="w-7 h-7 text-pink-600 cursor-pointer" />
-        ) : (
-          <Bars3Icon className="w-7 h-7 text-pink-600 cursor-pointer" />
-        )}
-      </button>
-    </div>
+    </header>
   )
 }
 
