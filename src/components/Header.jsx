@@ -1,114 +1,109 @@
-import React, { useState, useEffect } from 'react'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/solid'
-import AnchorLink from 'react-anchor-link-smooth-scroll'
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import AnchorLink from 'react-anchor-link-smooth-scroll';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+
+const navItems = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Work', href: '#projects' },
+];
 
 const Header = () => {
-  const [togle, settogle] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [loaded, setLoaded] = useState(false)
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    setLoaded(true)
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true)
-      } else {
-        setScrolled(false)
-      }
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-500 ease-out w-full
-      ${scrolled 
-        ? 'bg-cyber-dark/85 backdrop-blur-md border-b border-white/5 py-4 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.7)]' 
-        : 'bg-transparent py-6'}
-      ${loaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        {/* Neon Logo */}
-        <a href="#" className="font-display font-extrabold text-2xl tracking-wider hover:scale-105 transition-transform duration-300">
-          <span className="bg-gradient-to-r from-cyber-cyan via-purple-500 to-cyber-pink bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(168,85,247,0.4)]">
-            VISHNU
+    <header className="sticky top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-full transition-all duration-500 ${
+          scrolled
+            ? 'glass-card-strong px-5 py-2.5 md:px-7'
+            : 'border border-transparent px-5 py-3 md:px-7 md:py-4'
+        }`}
+      >
+        {/* Logo */}
+        <a href="#home" className="group flex items-center gap-3">
+          <span className="relative grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-aurora-violet to-aurora-teal text-white shadow-lg shadow-aurora-violet/30 transition-transform duration-500 group-hover:rotate-6">
+            <span className="absolute -inset-1 rounded-2xl border border-dashed border-aurora-violet/40 animate-spin-slow" />
+            <span className="font-display text-xl font-semibold leading-none">V</span>
+          </span>
+          <span className="font-display text-xl font-semibold tracking-tight text-aurora-ink">
+            Vishnu<span className="text-aurora-violet">.</span>
           </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:block">
-          <ul className="flex gap-8 items-center font-display text-sm font-medium tracking-wide">
-            {['Home', 'About', 'Skills', 'Projects'].map((item) => (
-              <li key={item} className="relative group">
-                <AnchorLink 
-                  className="text-gray-300 hover:text-white transition-colors duration-300 block py-1" 
-                  offset={item === 'Home' ? 0 : 80} 
-                  href={`#${item.toLowerCase()}`}
-                >
-                  {item}
-                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-cyber-cyan to-cyber-purple transition-all duration-300 group-hover:w-full"></span>
-                </AnchorLink>
-              </li>
-            ))}
+        {/* Desktop nav */}
+        <nav className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <AnchorLink
+              key={item.label}
+              href={item.href}
+              offset={item.href === '#home' ? 0 : 96}
+              className="group relative rounded-full px-4 py-2 text-sm font-medium text-aurora-muted transition-colors duration-300 hover:text-aurora-ink"
+            >
+              {item.label}
+              <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-aurora-violet opacity-0 transition-all duration-300 group-hover:opacity-100" />
+            </AnchorLink>
+          ))}
 
-            <li>
-              <AnchorLink className="block" offset={80} href="#contact">
-                <button
-                  className="relative group overflow-hidden bg-gradient-to-r from-cyber-purple to-cyber-pink px-6 py-2 rounded-full cursor-pointer text-white font-medium shadow-[0_0_15px_rgba(236,72,153,0.3)] hover:shadow-[0_0_25px_rgba(236,72,153,0.6)] transition-all duration-300"
-                >
-                  <span className="relative z-10">Connect</span>
-                  <span className="absolute inset-0 bg-gradient-to-r from-cyber-pink to-cyber-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full"></span>
-                </button>
-              </AnchorLink>
-            </li>
-          </ul>
+          <AnchorLink href="#contact" offset={96} className="ml-2">
+            <span className="group inline-flex items-center gap-1.5 rounded-full bg-aurora-ink px-5 py-2.5 text-sm font-semibold text-aurora-cream shadow-lg shadow-aurora-ink/20 transition-all duration-300 hover:bg-aurora-violet hover:shadow-aurora-violet/30">
+              Let&apos;s talk
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </span>
+          </AnchorLink>
         </nav>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile toggle */}
         <button
-          className="md:hidden text-gray-300 hover:text-white transition-colors p-2"
-          onClick={() => settogle(!togle)}
-          aria-label="Toggle menu"
+          onClick={() => setOpen((value) => !value)}
+          className="grid h-10 w-10 place-items-center rounded-full border border-aurora-ink/10 bg-white/60 text-aurora-ink md:hidden"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
         >
-          {togle ? (
-            <XMarkIcon className="w-6 h-6" />
-          ) : (
-            <Bars3Icon className="w-6 h-6" />
-          )}
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      {togle && (
-        <div className="absolute top-full left-0 w-full glass-panel border-t border-white/5 py-6 shadow-2xl md:hidden animate-fade-in-down">
-          <ul className="flex flex-col gap-6 items-center font-display text-base font-semibold">
-            {['Home', 'About', 'Skills', 'Projects'].map((item) => (
-              <li key={item} className="w-full text-center">
-                <AnchorLink 
-                  onClick={() => settogle(false)}
-                  className="text-gray-300 hover:text-white block py-2" 
-                  offset={item === 'Home' ? 0 : 80} 
-                  href={`#${item.toLowerCase()}`}
-                >
-                  {item}
-                </AnchorLink>
-              </li>
-            ))}
-            <li className="w-full text-center pt-2">
-              <AnchorLink onClick={() => settogle(false)} offset={80} href="#contact" className="inline-block">
-                <button
-                  className="bg-gradient-to-r from-cyber-purple to-cyber-pink px-8 py-2.5 rounded-full text-white font-medium"
-                >
-                  Connect
-                </button>
-              </AnchorLink>
-            </li>
-          </ul>
-        </div>
-      )}
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="glass-card-strong mx-auto mt-3 max-w-7xl overflow-hidden rounded-3xl p-4 md:hidden"
+          >
+            <ul className="flex flex-col">
+              {[...navItems, { label: 'Contact', href: '#contact' }].map((item) => (
+                <li key={item.label}>
+                  <AnchorLink
+                    href={item.href}
+                    offset={item.href === '#home' ? 0 : 96}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium text-aurora-soft transition-colors hover:bg-aurora-violet/10 hover:text-aurora-violet"
+                  >
+                    {item.label}
+                    <ArrowUpRight className="h-4 w-4 opacity-40" />
+                  </AnchorLink>
+                </li>
+              ))}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

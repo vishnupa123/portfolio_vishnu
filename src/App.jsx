@@ -1,53 +1,55 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
+import Header from './components/Header';
+import Hero from './components/hero/Hero';
+import Bar from './components/bar/Bar';
+import About from './components/about/About';
+import Skills from './components/skills/Skills';
+import Projects from './components/projects/Projects';
+import Contact from './contact/Contact';
+import Footer from './components/footer/Footer';
+import ErrorPage from './components/error/ErrorPage';
+import AuroraBackdrop from './components/ui/AuroraBackdrop';
+import ScrollProgress from './components/ui/ScrollProgress';
 
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
 
-import Header from "./components/Header";
-import Hero from "./components/hero/Hero";
-import Bar from "./components/bar/Bar";
-import About from "./components/about/About";
-import Skills from "./components/skills/Skills";
-import Footer from "./components/footer/Footer";
-import Contact from "./contact/Contact";
-import Projects from "./components/projects/Projects";
-import Details from "./components/details/Details";
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
+
+const Home = () => (
+  <>
+    <Header />
+    <main className="relative z-10">
+      <Hero />
+      <Bar />
+      <About />
+      <Skills />
+      <Projects />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+);
 
 const App = () => {
-  const location = useLocation();
-
-  // Determine if the current page is the details page
-  const isDetailsPage = location.pathname.startsWith("/project/");
-
   return (
-    <>
-      {/* Render header and other sections only if NOT on details page */}
-      {!isDetailsPage && (
-        <>
-          <Header />
-          <Hero />
-          <br />
-          <Bar />
-          <br />
-          <br />
-          <br />
-          <About />
-          <Skills />
-          <br />
-          <Projects />
-          <br />
-          <Contact />
-          <br />
-          <Footer />
-        </>
-      )}
+    <div className="relative min-h-screen overflow-x-hidden">
+      <AuroraBackdrop />
+      <ScrollToTop />
+      <ScrollProgress />
 
-      {/* Routes */}
       <Routes>
-        <Route path="/project/:id" element={<Details />} />
-        {/* You can add other routes if needed */}
+        <Route path="/" element={<Home />} />
+        <Route path="*" element={<ErrorPage />} />
       </Routes>
-    </>
+    </div>
   );
 };
 

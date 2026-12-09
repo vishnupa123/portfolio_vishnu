@@ -5,6 +5,7 @@ import movie1 from '../assets/moiveapp/movie1.png'
 import spotyfy from '../assets/spotyfy/spotyfy.png'
 import shopsite from '../assets/shopsite/shop3.png'
 import allj from '../assets/simple/all.jpg'
+import movieBookingHome from '../assets/moviebooking/home.png'
 
 // ✅ PingUp Images
 import pingupHome from '../assets/pingup/home.png'
@@ -53,6 +54,7 @@ export const assets = {
   spotyfy,
   shopsite,
   allj,
+  movieBookingHome,
   
   // pingup
   pingupHome,
@@ -99,6 +101,7 @@ export const mainproject = [
     id: 1,
     title: "PingUp - Realtime Chat App",
     image: pingupHome,
+    liveUrl: "https://pingup-frontend-mu.vercel.app/login",
     description:
       "A MERN stack real-time chat application featuring direct messaging, group conversations, online/offline indicators, custom user profiles, and active user discovery.",
     imageCollection: [
@@ -122,9 +125,28 @@ export const mainproject = [
     ]
   },
   {
+    id: 8,
+    title: "Movie Ticket Booking Platform",
+    image: movieBookingHome,
+    liveUrl: "https://movie-booking-frontend-pi.vercel.app/",
+    featured: true,
+    description:
+      "A MERN stack movie booking platform where theatre owners publish movies and showtimes, customers reserve seats, and a super admin manages every user and merchant.",
+    imageCollection: [movieBookingHome],
+    techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT Auth", "Tailwind CSS"],
+    features: [
+      "Theatre owners add movies, screens, showtimes, and seat inventory.",
+      "Customers browse shows, choose seats, and book tickets online.",
+      "A super admin manages users, merchants, and platform-wide activity.",
+      "Separate role-based dashboards for admins, theatre owners, and customers.",
+      "Secure authentication with booking history and merchant approvals."
+    ]
+  },
+  {
     id: 2,
     title: "Job Application Portal",
     image: jobhome1,
+    featured: true,
     description:
       "A full-stack MERN job portal integrated with an AI assistant that allows users to ask job-related questions and get instant responses.",
     imageCollection: [joblist, ai, searchfilter, optionfilter, reclog, manage, post],

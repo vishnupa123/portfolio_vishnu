@@ -1,179 +1,182 @@
-import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  SiHtml5, SiCss3, SiJavascript, SiBootstrap, SiTailwindcss, 
-  SiReact, SiMongodb, SiNodedotjs, SiExpress, SiGit 
-} from "react-icons/si";
+import {
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiBootstrap,
+  SiTailwindcss,
+  SiReact,
+  SiMongodb,
+  SiNodedotjs,
+  SiExpress,
+  SiGit,
+} from 'react-icons/si';
+import Reveal from '../ui/Reveal';
+
+const frontend = [
+  { name: 'React JS', value: 92, icon: SiReact, color: 'text-[#149eca]' },
+  { name: 'JavaScript', value: 88, icon: SiJavascript, color: 'text-[#c9a400]' },
+  { name: 'Tailwind CSS', value: 85, icon: SiTailwindcss, color: 'text-[#0ea5e9]' },
+  { name: 'HTML5', value: 95, icon: SiHtml5, color: 'text-[#e34f26]' },
+  { name: 'CSS3', value: 90, icon: SiCss3, color: 'text-[#1572b6]' },
+  { name: 'Bootstrap', value: 80, icon: SiBootstrap, color: 'text-[#7952b3]' },
+];
+
+const backend = [
+  { name: 'Node JS', value: 85, icon: SiNodedotjs, color: 'text-[#339933]' },
+  { name: 'Express.js', value: 80, icon: SiExpress, color: 'text-aurora-soft' },
+  { name: 'MongoDB', value: 82, icon: SiMongodb, color: 'text-[#47a248]' },
+  { name: 'Git & GitHub', value: 84, icon: SiGit, color: 'text-[#f05032]' },
+];
+
+const marqueeItems = [
+  'React',
+  'Node.js',
+  'MongoDB',
+  'Express',
+  'JavaScript',
+  'Tailwind',
+  'HTML5',
+  'CSS3',
+  'Git',
+  'REST APIs',
+  'Socket.io',
+];
+
+const SkillRow = ({ skill, delay = 0, gradient }) => {
+  const Icon = skill.icon;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.5, delay }}
+      className="group flex items-center gap-3 rounded-xl px-1 py-2"
+    >
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/70 shadow-sm ring-1 ring-white/70 transition-transform duration-300 group-hover:scale-110">
+        <Icon className={`text-lg ${skill.color}`} />
+      </span>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="truncate text-sm font-semibold text-aurora-soft">{skill.name}</span>
+          <span className="text-[11px] font-medium tabular-nums text-aurora-muted">
+            {skill.value}%
+          </span>
+        </div>
+        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-aurora-ink/8">
+          <motion.div
+            initial={{ width: 0 }}
+            whileInView={{ width: `${skill.value}%` }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 1.1, delay: 0.15 + delay, ease: [0.22, 1, 0.36, 1] }}
+            className={`h-full rounded-full bg-gradient-to-r ${gradient}`}
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const Skills = () => {
-  const skillsRef = useRef(null);
-  const [startAnimation, setStartAnimation] = useState(false);
-
-  const skillsData = {
-    frontend: [
-      { name: "React JS", value: 92, icon: SiReact, color: "text-[#61dafb]", glow: "shadow-[0_0_12px_rgba(97,218,251,0.25)]" },
-      { name: "JavaScript", value: 88, icon: SiJavascript, color: "text-[#f7df1e]", glow: "shadow-[0_0_12px_rgba(247,223,30,0.25)]" },
-      { name: "Tailwind CSS", value: 85, icon: SiTailwindcss, color: "text-[#38bdf8]", glow: "shadow-[0_0_12px_rgba(56,189,248,0.25)]" },
-      { name: "HTML5", value: 95, icon: SiHtml5, color: "text-[#e34f26]", glow: "shadow-[0_0_12px_rgba(227,79,38,0.25)]" },
-      { name: "CSS3", value: 90, icon: SiCss3, color: "text-[#1572b6]", glow: "shadow-[0_0_12px_rgba(21,114,182,0.25)]" },
-      { name: "Bootstrap", value: 80, icon: SiBootstrap, color: "text-[#7952b3]", glow: "shadow-[0_0_12px_rgba(121,82,179,0.25)]" }
-    ],
-    backend: [
-      { name: "Node JS", value: 85, icon: SiNodedotjs, color: "text-[#339933]", glow: "shadow-[0_0_12px_rgba(51,153,51,0.25)]" },
-      { name: "Express.js", value: 80, icon: SiExpress, color: "text-gray-300", glow: "shadow-[0_0_12px_rgba(200,200,200,0.20)]" },
-      { name: "MongoDB", value: 82, icon: SiMongodb, color: "text-[#47a248]", glow: "shadow-[0_0_12px_rgba(71,162,72,0.25)]" },
-      { name: "Git & GitHub", value: 84, icon: SiGit, color: "text-[#f05032]", glow: "shadow-[0_0_12px_rgba(240,80,50,0.25)]" }
-    ]
-  };
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStartAnimation(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (skillsRef.current) observer.observe(skillsRef.current);
-    return () => {
-      if (skillsRef.current) observer.unobserve(skillsRef.current);
-    };
-  }, []);
-
   return (
-    <section id="skills" className="relative py-24 px-6 md:px-12 bg-[#090a10]" ref={skillsRef}>
-      {/* Glow Effects */}
-      <div className="absolute top-[30%] left-[-10%] w-[350px] h-[350px] bg-cyber-pink/5 rounded-full filter blur-[80px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-10%] w-[350px] h-[350px] bg-cyber-cyan/5 rounded-full filter blur-[80px] pointer-events-none" />
+    <section id="skills" className="relative overflow-hidden py-24 md:py-28">
+      <div className="aurora-blob right-[-8%] top-[12%] h-80 w-80 bg-aurora-pink/20" />
 
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Title Section */}
-        <div className="text-center md:text-left space-y-3">
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={startAnimation ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="inline-block text-xs font-bold tracking-widest text-cyber-pink uppercase font-display"
-          >
-            Technical Skillset
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={startAnimation ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight font-display text-white"
-          >
-            Skills &amp; Technologies
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={startAnimation ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-gray-400 text-sm sm:text-base max-w-xl font-sans"
-          >
-            My specialized training as an instructor guarantees structured, semantic code layouts, robust debugging workflows, and high adherence to clean architecture principles.
-          </motion.p>
+      {/* Marquee */}
+      <div className="marquee-mask relative mb-16 overflow-hidden border-y border-aurora-ink/8 bg-white/25 py-5">
+        <div className="animate-marquee flex w-max items-center gap-8">
+          {[...marqueeItems, ...marqueeItems].map((item, index) => (
+            <span key={`${item}-${index}`} className="flex items-center gap-8">
+              <span className="font-display text-lg italic text-aurora-soft/70">{item}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-aurora-violet/50" />
+            </span>
+          ))}
         </div>
+      </div>
 
-        {/* Skill Panels Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          
-          {/* Frontend Category */}
-          <div className="space-y-6">
-            <h3 className="text-xl font-bold font-display text-cyber-cyan border-b border-cyber-cyan/25 pb-2">
-              Frontend Development
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {skillsData.frontend.map((skill, index) => {
-                const Icon = skill.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={startAnimation ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.05 * index }}
-                    whileHover={{ y: -5, scale: 1.02 }}
-                    className={`glass-panel p-5 rounded-2xl border border-white/5 flex flex-col justify-between transition-all duration-300 ${skill.glow}`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-2xl ${skill.color}`}>
-                        <Icon />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-sm text-white">{skill.name}</h4>
-                        <p className="text-[10px] text-gray-500">Expertise Level</p>
-                      </div>
-                    </div>
+      <div className="relative z-10 mx-auto max-w-7xl px-5 md:px-8">
+        <Reveal className="max-w-2xl">
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-aurora-teal">
+            Toolkit
+          </span>
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-aurora-ink sm:text-5xl">
+            Skills across the{' '}
+            <span className="italic text-aurora-gradient">whole stack</span>.
+          </h2>
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-aurora-muted">
+            From pixel-level UI to APIs and databases. Every build is responsive,
+            accessible, and easy to maintain.
+          </p>
+        </Reveal>
 
-                    <div className="mt-4 space-y-1.5">
-                      <div className="flex justify-between text-xs text-gray-400 font-semibold">
-                        <span>Proficiency</span>
-                        <span className={skill.color}>{skill.value}%</span>
-                      </div>
-                      <div className="w-full bg-[#181926] rounded-full h-1.5 overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={startAnimation ? { width: `${skill.value}%` } : {}}
-                          transition={{ duration: 1.2, delay: 0.4 }}
-                          className="h-full rounded-full bg-gradient-to-r from-cyber-cyan to-cyber-purple"
-                        />
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {/* Frontend */}
+          <Reveal y={26}>
+            <div className="glass-card glass-hover rounded-3xl p-6 sm:p-8">
+              <div className="mb-5 flex items-center justify-between">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-aurora-violet">
+                    Interface
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-aurora-ink">
+                    Frontend
+                  </h3>
+                </div>
+                <span className="rounded-full bg-aurora-violet/10 px-3 py-1 text-xs font-semibold text-aurora-violet">
+                  6 tools
+                </span>
+              </div>
+
+              <div className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                {frontend.map((skill, index) => (
+                  <SkillRow
+                    key={skill.name}
+                    skill={skill}
+                    delay={index * 0.04}
+                    gradient="from-aurora-teal to-aurora-violet"
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Backend & Database Category */}
-          <div className="space-y-6">
-            <h3 className="text-xl font-bold font-display text-cyber-pink border-b border-cyber-pink/25 pb-2">
-              Backend, Databases &amp; Versioning
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {skillsData.backend.map((skill, index) => {
-                const Icon = skill.icon;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={startAnimation ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.05 * index }}
-                    whileHover={{ y: -5, scale: 1.02 }}
-                    className={`glass-panel p-5 rounded-2xl border border-white/5 flex flex-col justify-between transition-all duration-300 ${skill.glow}`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-2xl ${skill.color}`}>
-                        <Icon />
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-sm text-white">{skill.name}</h4>
-                        <p className="text-[10px] text-gray-500">Expertise Level</p>
-                      </div>
-                    </div>
+          {/* Backend */}
+          <Reveal y={26} delay={0.1}>
+            <div className="glass-card glass-hover rounded-3xl p-6 sm:p-8">
+              <div className="mb-5 flex items-center justify-between">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-aurora-coral">
+                    Data &amp; delivery
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-semibold text-aurora-ink">
+                    Backend &amp; tools
+                  </h3>
+                </div>
+                <span className="rounded-full bg-aurora-coral/10 px-3 py-1 text-xs font-semibold text-aurora-coral">
+                  4 tools
+                </span>
+              </div>
 
-                    <div className="mt-4 space-y-1.5">
-                      <div className="flex justify-between text-xs text-gray-400 font-semibold">
-                        <span>Proficiency</span>
-                        <span className={skill.color}>{skill.value}%</span>
-                      </div>
-                      <div className="w-full bg-[#181926] rounded-full h-1.5 overflow-hidden">
-                        <motion.div
-                          initial={{ width: 0 }}
-                          animate={startAnimation ? { width: `${skill.value}%` } : {}}
-                          transition={{ duration: 1.2, delay: 0.4 }}
-                          className="h-full rounded-full bg-gradient-to-r from-cyber-pink to-cyber-purple"
-                        />
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+              <div className="grid gap-x-6 gap-y-1">
+                {backend.map((skill, index) => (
+                  <SkillRow
+                    key={skill.name}
+                    skill={skill}
+                    delay={index * 0.04}
+                    gradient="from-aurora-coral to-aurora-pink"
+                  />
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-aurora-ink/8 bg-white/40 p-4">
+                <p className="text-xs leading-relaxed text-aurora-muted">
+                  Also comfortable with REST APIs, Socket.io, JWT auth, and
+                  component-driven design systems.
+                </p>
+              </div>
             </div>
-          </div>
-
+          </Reveal>
         </div>
       </div>
     </section>
