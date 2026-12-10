@@ -8,9 +8,9 @@ import { use3DTilt } from '../../hooks/use3DTilt';
 import heroVideo from '../../assets/4974883-hd_1920_1080_25fps.mp4';
 
 const roles = [
-  'MERN Stack Developer',
+  'Full-Stack Developer',
   '4+ Years in Software',
-  'Full-Stack Architect',
+  'Web App Developer',
   'Real-Time Systems Builder',
 ];
 
@@ -20,12 +20,11 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 26, filter: 'blur(10px)' },
+  hidden: { opacity: 0, y: 18 },
   show: {
     opacity: 1,
     y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -110,7 +109,7 @@ const Hero = () => {
           >
             Hi, I&apos;m <span className="text-aurora-gradient">Vishnu</span>.
             <span className="mt-2 block font-light italic text-aurora-soft">
-              I build calm, crafted interfaces.
+              Bring your business problem. I build the solution.
             </span>
           </motion.h1>
 
@@ -125,9 +124,9 @@ const Hero = () => {
             variants={item}
             className="mt-5 hidden max-w-md font-small text-sm leading-relaxed text-aurora-muted sm:block"
           >
-            I&apos;m a full-stack engineer working mainly with the MERN stack
-            (MongoDB, Express, React, Node). I have 4+ years of software
-            development experience, so I write clean, well-documented code.
+            I&apos;m a full-stack developer building software and web
+            applications. I have 4+ years of experience delivering clean,
+            reliable, and well-documented solutions.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
@@ -176,9 +175,9 @@ const Hero = () => {
 
         {/* Visual */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, filter: 'blur(14px)' }}
-          animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-          transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[360px] sm:max-w-[400px]"
         >
           <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-aurora-violet/25 via-transparent to-aurora-teal/25 blur-3xl" />

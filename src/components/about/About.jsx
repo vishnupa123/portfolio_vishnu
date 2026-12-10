@@ -3,6 +3,7 @@ import { Code2, GraduationCap, Play, Sparkles } from 'lucide-react';
 import { SiMongodb, SiExpress, SiReact, SiNodedotjs } from 'react-icons/si';
 import Reveal from '../ui/Reveal';
 import { use3DTilt } from '../../hooks/use3DTilt';
+import aboutVideo from '../../assets/developer-presenting-software.mp4';
 
 const cards = [
   {
@@ -35,48 +36,34 @@ const About = () => {
   const { cardRef, style, handleMouseMove, handleMouseLeave } = use3DTilt(9);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const videoRef = useRef(null);
-  const audioRef = useRef(null);
 
   const pauseAboutMedia = () => {
     videoRef.current?.pause();
-    audioRef.current?.pause();
   };
 
   const playAboutMedia = (restart = true) => {
     const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!video || !audio) return;
-
-    document.querySelectorAll('audio').forEach((el) => {
-      if (el !== audio) el.pause();
-    });
+    if (!video) return;
 
     if (restart) {
       video.currentTime = 0;
-      audio.currentTime = 0;
     }
 
+    video.muted = false;
+    video.volume = 1;
     const videoAttempt = video.play();
     if (videoAttempt && typeof videoAttempt.catch === 'function') {
       videoAttempt.catch(() => setIsVideoPlaying(false));
-    }
-
-    // Browsers may require a user gesture before audio can start.
-    const audioAttempt = audio.play();
-    if (audioAttempt && typeof audioAttempt.catch === 'function') {
-      audioAttempt.catch(() => {});
     }
   };
 
   useEffect(() => {
     const section = document.getElementById('about');
     const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!section || !video || !audio) return undefined;
+    if (!section || !video) return undefined;
 
     // Ensure paused by default.
     video.pause();
-    audio.pause();
 
     if (typeof IntersectionObserver === 'undefined') return undefined;
 
@@ -102,19 +89,9 @@ const About = () => {
 
   const toggleMedia = () => {
     const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!video || !audio) return;
+    if (!video) return;
 
-    // Video already playing but voice was blocked: start the voice.
-    if (!video.paused && audio.paused) {
-      const audioAttempt = audio.play();
-      if (audioAttempt && typeof audioAttempt.catch === 'function') {
-        audioAttempt.catch(() => {});
-      }
-      return;
-    }
-
-    if (!video.paused || !audio.paused) {
+    if (!video.paused) {
       pauseAboutMedia();
       return;
     }
@@ -144,9 +121,8 @@ const About = () => {
                   <div className="relative aspect-square w-full">
                     <video
                       ref={videoRef}
-                      src="/intro.mp4"
-                      poster="/intro-poster.jpg"
-                      muted
+                      src={aboutVideo}
+                      autoPlay
                       loop
                       playsInline
                       preload="metadata"
@@ -207,18 +183,6 @@ const About = () => {
               </p>
             </div>
 
-            <audio
-              ref={audioRef}
-              src="/about-voice.mp3"
-              preload="auto"
-              onEnded={() => {
-                const video = videoRef.current;
-                if (video) {
-                  video.pause();
-                  video.currentTime = 0;
-                }
-              }}
-            />
           </div>
         </Reveal>
 
