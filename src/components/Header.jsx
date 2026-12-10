@@ -6,7 +6,7 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#projects' },
 ];
 
@@ -48,7 +48,7 @@ const Header = () => {
               key={item.label}
               href={item.href}
               offset={item.href === '#home' ? 0 : 96}
-              className="group relative rounded-full px-4 py-2 text-sm font-medium text-aurora-muted transition-colors duration-300 hover:text-aurora-ink"
+              className="group relative rounded-full px-4 py-2 font-small text-sm font-medium text-aurora-muted transition-colors duration-300 hover:text-aurora-ink"
             >
               {item.label}
               <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-aurora-violet opacity-0 transition-all duration-300 group-hover:opacity-100" />
@@ -56,7 +56,7 @@ const Header = () => {
           ))}
 
           <AnchorLink href="#contact" offset={96} className="ml-2">
-            <span className="group inline-flex items-center gap-1.5 rounded-full bg-aurora-ink px-5 py-2.5 text-sm font-semibold text-aurora-cream shadow-lg shadow-aurora-ink/20 transition-all duration-300 hover:bg-aurora-violet hover:shadow-aurora-violet/30">
+            <span className="group inline-flex items-center gap-1.5 rounded-full bg-aurora-ink px-5 py-2.5 font-small text-sm font-semibold text-aurora-cream shadow-lg shadow-aurora-ink/20 transition-all duration-300 hover:bg-aurora-violet hover:shadow-aurora-violet/30">
               Let&apos;s talk
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>

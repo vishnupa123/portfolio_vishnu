@@ -2,11 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const stats = [
-  { value: 10, suffix: '+', label: 'Months in MERN', accent: 'text-aurora-violet' },
-  { value: 18, suffix: '+', label: 'Months teaching', accent: 'text-aurora-teal' },
-  { value: 20, suffix: '+', label: 'Projects shipped', accent: 'text-aurora-coral' },
+  { value: 4, suffix: '+', label: 'Years in software', accent: 'text-aurora-violet' },
+  { value: 10, suffix: '+', label: 'Projects shipped', accent: 'text-aurora-coral' },
   { value: 2, suffix: '', label: 'Live projects', accent: 'text-aurora-sky' },
-  { value: 10, suffix: '+', label: 'Internships', accent: 'text-aurora-pink' },
+  { value: 10, suffix: '+', label: 'Technologies used', accent: 'text-aurora-teal' },
 ];
 
 const Counter = ({ value, suffix }) => {
@@ -51,18 +50,18 @@ const Bar = () => {
       >
         <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-aurora-violet/50 to-transparent" />
 
-        <div className="grid grid-cols-2 gap-y-8 sm:grid-cols-3 md:grid-cols-5 md:divide-x md:divide-aurora-ink/10">
+        <div className="grid grid-cols-2 gap-y-8 sm:grid-cols-2 md:grid-cols-4 md:divide-x md:divide-aurora-ink/10">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col items-center text-center last:col-span-2 sm:last:col-span-1 md:px-4"
+              className="flex flex-col items-center text-center md:px-4"
             >
               <span
                 className={`font-display text-3xl font-semibold leading-none sm:text-4xl ${stat.accent}`}
               >
                 <Counter value={stat.value} suffix={stat.suffix} />
               </span>
-              <span className="mt-2 text-[11px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
+              <span className="mt-2 font-small text-[11px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
                 {stat.label}
               </span>
             </div>

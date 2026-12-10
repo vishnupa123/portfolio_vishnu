@@ -1,14 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Mail, Play, Pause, Volume2, VolumeX, Video } from 'lucide-react';
-import { FaGithub, FaLinkedinIn, FaChalkboardTeacher } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Mail, Video } from 'lucide-react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import AuroraScene from '../../three/AuroraScene';
 import Magnetic from '../ui/Magnetic';
 import { use3DTilt } from '../../hooks/use3DTilt';
+import heroVideo from '../../assets/4974883-hd_1920_1080_25fps.mp4';
 
 const roles = [
   'MERN Stack Developer',
-  'Web Development Instructor',
+  '4+ Years in Software',
   'Full-Stack Architect',
   'Real-Time Systems Builder',
 ];
@@ -33,131 +34,34 @@ const Hero = () => {
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
-  const [isVoiceOn, setIsVoiceOn] = useState(false);
-  const [audioBlocked, setAudioBlocked] = useState(false);
   const videoRef = useRef(null);
-  const audioRef = useRef(null);
-  const hasVideoStartedRef = useRef(false);
 
   const { cardRef, style, handleMouseMove, handleMouseLeave } = use3DTilt(12);
 
-  const startVoiceover = useCallback((restart = true) => {
+  useEffect(() => {
     const video = videoRef.current;
-    const audio = audioRef.current;
-    if (!video || !audio) return;
+    if (!video) return undefined;
 
-    video.muted = true;
-    if (restart) audio.currentTime = 0;
-
-    const playVideo = () => {
-      const attempt = video.play();
-      if (attempt && typeof attempt.then === 'function') {
-        attempt
-          .then(() => {
-            hasVideoStartedRef.current = true;
-          })
-          .catch(() => setIsPlaying(false));
-      }
-    };
-
-    playVideo();
-
-    document.querySelectorAll('audio').forEach((el) => {
-      if (el !== audio) el.pause();
-    });
-
-    const audioAttempt = audio.play();
-    if (audioAttempt && typeof audioAttempt.then === 'function') {
-      audioAttempt
-        .then(() => {
-          setIsVoiceOn(true);
-          setAudioBlocked(false);
-          playVideo();
-          window.setTimeout(() => {
-            if (video.paused) playVideo();
-          }, 500);
-        })
-        .catch(() => {
-          setIsVoiceOn(false);
-          setAudioBlocked(true);
-        });
-    }
-  }, []);
-
-  const ensureVideoPlaying = () => {
-    const video = videoRef.current;
-    if (!video || hasVideoStartedRef.current) return;
-    video.muted = true;
     const attempt = video.play();
-    if (attempt && typeof attempt.then === 'function') {
-      attempt
-        .then(() => {
-          hasVideoStartedRef.current = true;
-        })
-        .catch(() => {});
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(() => setIsPlaying(false));
     }
-  };
 
-  useEffect(() => {
-    startVoiceover(false);
-  }, [startVoiceover]);
-
-  useEffect(() => {
-    if (!audioBlocked) return undefined;
-
-    const startOnInteraction = (event) => {
-      if (event.target instanceof Element && event.target.closest('[data-audio-control]')) {
-        return;
-      }
-      startVoiceover(false);
-    };
-
-    const hero = document.getElementById('home');
-    if (!hero) return undefined;
-
-    hero.addEventListener('pointerdown', startOnInteraction, { passive: true });
-    hero.addEventListener('keydown', startOnInteraction);
-
-    return () => {
-      hero.removeEventListener('pointerdown', startOnInteraction);
-      hero.removeEventListener('keydown', startOnInteraction);
-    };
-  }, [audioBlocked, startVoiceover]);
+    return undefined;
+  }, []);
 
   const togglePlay = () => {
     const video = videoRef.current;
-    const audio = audioRef.current;
     if (!video) return;
     if (video.paused) {
       video
         .play()
-        .then(() => {
-          setIsPlaying(true);
-          hasVideoStartedRef.current = true;
-          if (isVoiceOn && audio) {
-            audio.play().catch(() => setIsVoiceOn(false));
-          }
-        })
+        .then(() => setIsPlaying(true))
         .catch(() => setIsPlaying(false));
     } else {
       video.pause();
       setIsPlaying(false);
-      audio?.pause();
     }
-  };
-
-  const toggleVoice = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (isVoiceOn) {
-      audio.pause();
-      setIsVoiceOn(false);
-      setAudioBlocked(false);
-      return;
-    }
-
-    startVoiceover(true);
   };
 
   useEffect(() => {
@@ -185,7 +89,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-[92vh] items-center overflow-hidden pb-20 pt-16 md:pt-20"
+      className="relative flex min-h-[82vh] items-center overflow-hidden pb-10 pt-8 md:pb-12 md:pt-16"
     >
       {/* Real WebGL aurora on the right half */}
       <div className="pointer-events-none absolute right-0 top-0 z-0 hidden h-full w-1/2 lg:block">
@@ -198,16 +102,7 @@ const Hero = () => {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         {/* Copy */}
         <motion.div variants={container} initial="hidden" animate="show" className="max-w-xl">
-          <motion.div
-            variants={item}
-            className="inline-flex items-center gap-2.5 rounded-full border border-aurora-violet/20 bg-white/60 px-4 py-1.5 text-xs font-medium tracking-wide text-aurora-soft backdrop-blur"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aurora-teal opacity-70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-aurora-teal" />
-            </span>
-            Open to new opportunities
-          </motion.div>
+
 
           <motion.h1
             variants={item}
@@ -228,19 +123,18 @@ const Hero = () => {
 
           <motion.p
             variants={item}
-            className="mt-5 max-w-md text-sm leading-relaxed text-aurora-muted"
+            className="mt-5 hidden max-w-md font-small text-sm leading-relaxed text-aurora-muted sm:block"
           >
             I&apos;m a full-stack engineer working mainly with the MERN stack
-            (MongoDB, Express, React, Node). I have 10 months of development
-            experience and 1.5 years teaching web development, so I write clean,
-            well-documented code.
+            (MongoDB, Express, React, Node). I have 4+ years of software
+            development experience, so I write clean, well-documented code.
           </motion.p>
 
           <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
             <Magnetic>
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-aurora-violet to-aurora-teal px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-aurora-violet/30 transition-shadow duration-300 hover:shadow-aurora-violet/50"
+                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-aurora-violet to-aurora-teal px-6 py-3.5 font-small text-sm font-semibold text-white shadow-xl shadow-aurora-violet/30 transition-shadow duration-300 hover:shadow-aurora-violet/50"
               >
                 Explore my work
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -249,7 +143,7 @@ const Hero = () => {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-aurora-ink/10 bg-white/50 px-6 py-3.5 text-sm font-semibold text-aurora-soft backdrop-blur transition-all duration-300 hover:border-aurora-violet/40 hover:bg-white/80 hover:text-aurora-violet"
+              className="inline-flex items-center gap-2 rounded-full border border-aurora-ink/10 bg-white/50 px-6 py-3.5 font-small text-sm font-semibold text-aurora-soft backdrop-blur transition-all duration-300 hover:border-aurora-violet/40 hover:bg-white/80 hover:text-aurora-violet"
             >
               <Mail className="h-4 w-4" />
               Let&apos;s talk
@@ -261,7 +155,6 @@ const Hero = () => {
               { icon: FaGithub, href: 'https://github.com/vishnupa123', label: 'GitHub' },
               { icon: FaLinkedinIn, href: '#', label: 'LinkedIn' },
               { icon: Mail, href: 'mailto:vishnupanil999@gmail.com', label: 'Email', lucide: true },
-              { icon: FaChalkboardTeacher, href: '#about', label: 'Teaching background' },
             ].map(({ icon: Icon, href, label, lucide }) => (
               <a
                 key={label}
@@ -275,7 +168,7 @@ const Hero = () => {
                 <Icon className={lucide ? 'h-4 w-4' : 'text-base'} />
               </a>
             ))}
-            <span className="ml-1 hidden text-xs text-aurora-muted sm:block">
+            <span className="ml-1 hidden font-small text-xs text-aurora-muted sm:block">
               Trivandrum, India
             </span>
           </motion.div>
@@ -292,16 +185,16 @@ const Hero = () => {
 
           {/* Floating stat chip */}
           <div className="glass-card absolute -left-4 top-10 z-20 animate-floaty rounded-2xl px-4 py-3 sm:-left-8">
-            <p className="font-display text-2xl font-semibold leading-none text-aurora-ink">10+</p>
-            <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
-              Months in MERN
+            <p className="font-display text-2xl font-semibold leading-none text-aurora-ink">4+</p>
+            <p className="mt-1 font-small text-[10px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
+              Years in software
             </p>
           </div>
 
           <div className="glass-card absolute -right-3 bottom-20 z-20 animate-floaty rounded-2xl px-4 py-3 [animation-delay:-3s] sm:-right-7">
-            <p className="font-display text-2xl font-semibold leading-none text-aurora-ink">1.5</p>
-            <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
-              Years teaching
+            <p className="font-display text-2xl font-semibold leading-none text-aurora-ink">10+</p>
+            <p className="mt-1 font-small text-[10px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
+              Projects shipped
             </p>
           </div>
 
@@ -317,59 +210,34 @@ const Hero = () => {
                 <div className="relative aspect-[4/5] w-full">
                   <video
                     ref={videoRef}
-                    src="/intro.mp4"
-                    poster="/intro-poster.jpg"
+                    src={heroVideo}
                     autoPlay
                     muted
                     loop
                     playsInline
                     preload="metadata"
-                    style={{ objectPosition: '50% 30%' }}
-                    onCanPlay={ensureVideoPlaying}
-                    onPlay={() => {
-                      setIsPlaying(true);
-                      hasVideoStartedRef.current = true;
-                    }}
+                    aria-label="Software developer working on a laptop and building software"
+                    style={{ objectPosition: '50% 50%' }}
+                    onPlay={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-aurora-ink/70 via-aurora-ink/5 to-transparent" />
 
-                  {/* Top badges */}
+                  {/* Top badge */}
                   <div
                     style={{ transform: 'translateZ(45px)' }}
-                    className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-semibold text-aurora-ink shadow-lg backdrop-blur"
+                    className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 font-small text-[11px] font-semibold text-aurora-ink shadow-lg backdrop-blur"
                   >
                     <Video className="h-3 w-3 text-aurora-violet" />
-                    Intro video
+                    At work
                   </div>
-                  {audioBlocked && (
-                    <div className="absolute left-4 top-4 z-20 flex items-center gap-2 rounded-full bg-white/85 px-3 py-1.5 text-[11px] font-semibold text-aurora-ink shadow-lg backdrop-blur">
-                      <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-aurora-violet opacity-60" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-aurora-violet" />
-                      </span>
-                      Tap for sound
-                    </div>
-                  )}
 
-                  {/* Center play overlay */}
-                  <AnimatePresence>
-                    {!isPlaying && (
-                      <motion.button
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.8 }}
-                        onClick={togglePlay}
-                        aria-label="Play intro video"
-                        className="absolute inset-0 z-10 grid place-items-center"
-                      >
-                        <span className="grid h-16 w-16 place-items-center rounded-full bg-white/85 text-aurora-ink shadow-2xl backdrop-blur transition-transform duration-300 hover:scale-110">
-                          <Play className="ml-0.5 h-6 w-6" fill="currentColor" />
-                        </span>
-                      </motion.button>
-                    )}
-                  </AnimatePresence>
+                  <button
+                    onClick={togglePlay}
+                    aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                    className="absolute inset-0 z-10"
+                  />
 
                   {/* Bottom identity panel */}
                   <div
@@ -380,7 +248,7 @@ const Hero = () => {
                       <p className="font-display text-lg font-semibold leading-tight text-aurora-ink">
                         Vishnu
                       </p>
-                      <p className="text-[11px] text-aurora-muted">MERN Developer & Mentor</p>
+                      <p className="font-small text-[11px] text-aurora-muted">Full-Stack Developer</p>
                     </div>
                     <a
                       href="#about"
@@ -395,40 +263,7 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Video controls */}
-          <div className="mt-6 flex items-center justify-center gap-2">
-            <button
-              onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause intro video' : 'Play intro video'}
-              className="inline-flex items-center gap-2 rounded-full border border-aurora-ink/10 bg-white/60 px-4 py-2 text-[11px] font-semibold text-aurora-soft backdrop-blur transition-all duration-300 hover:border-aurora-violet/40 hover:text-aurora-violet"
-            >
-              {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-              {isPlaying ? 'Pause' : 'Play'}
-            </button>
-            <button
-              onClick={toggleVoice}
-              data-audio-control
-              aria-label={isVoiceOn ? 'Stop the voiceover' : 'Play the intro voiceover'}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold transition-all duration-300 ${
-                isVoiceOn
-                  ? 'border border-aurora-violet/30 bg-white/70 text-aurora-violet backdrop-blur'
-                  : 'bg-gradient-to-r from-aurora-violet to-aurora-teal text-white shadow-lg shadow-aurora-violet/25 hover:shadow-aurora-violet/40'
-              }`}
-            >
-              {isVoiceOn ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-              {isVoiceOn ? 'Stop voice' : 'Hear intro'}
-            </button>
-          </div>
-          <p className="mt-2.5 text-center text-[10px] font-medium uppercase tracking-[0.16em] text-aurora-muted">
-            Voiceover · 19 sec
-          </p>
-          <audio
-            ref={audioRef}
-            src="/intro-voice.mp3"
-            preload="metadata"
-            onEnded={() => setIsVoiceOn(false)}
-            onPause={() => setIsVoiceOn(false)}
-          />
+
         </motion.div>
       </div>
     </section>

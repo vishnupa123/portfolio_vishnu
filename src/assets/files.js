@@ -103,7 +103,7 @@ export const mainproject = [
     image: pingupHome,
     liveUrl: "https://pingup-frontend-mu.vercel.app/login",
     description:
-      "A MERN stack real-time chat application featuring direct messaging, group conversations, online/offline indicators, custom user profiles, and active user discovery.",
+      "A MERN real-time chat app with direct and group messaging, online status, and user profiles.",
     imageCollection: [
       pingupHome,
       pingupHome2,
@@ -117,11 +117,8 @@ export const mainproject = [
     ],
     techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.io", "Tailwind CSS"],
     features: [
-      "Real-time instant messaging using Socket.io web sockets.",
-      "Online/offline status indicators for active connections.",
-      "Dynamic search and connection options to discover users.",
-      "Sleek and responsive chat panel layout with rich media supports.",
-      "Custom profiles with profile picture uploads and credentials editing."
+      "Real-time messaging with Socket.io.",
+      "Online status, user discovery, and custom profiles."
     ]
   },
   {
@@ -131,15 +128,12 @@ export const mainproject = [
     liveUrl: "https://movie-booking-frontend-pi.vercel.app/",
     featured: true,
     description:
-      "A MERN stack movie booking platform where theatre owners publish movies and showtimes, customers reserve seats, and a super admin manages every user and merchant.",
+      "A MERN movie booking platform for theatre owners, customers, and admins to manage shows and seat reservations.",
     imageCollection: [movieBookingHome],
     techStack: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT Auth", "Tailwind CSS"],
     features: [
-      "Theatre owners add movies, screens, showtimes, and seat inventory.",
-      "Customers browse shows, choose seats, and book tickets online.",
-      "A super admin manages users, merchants, and platform-wide activity.",
-      "Separate role-based dashboards for admins, theatre owners, and customers.",
-      "Secure authentication with booking history and merchant approvals."
+      "Theatre owners manage movies, screens, and showtimes.",
+      "Customers book seats online with role-based dashboards."
     ]
   },
   {
@@ -148,14 +142,12 @@ export const mainproject = [
     image: jobhome1,
     featured: true,
     description:
-      "A full-stack MERN job portal integrated with an AI assistant that allows users to ask job-related questions and get instant responses.",
+      "A MERN job portal with an AI assistant for job search, applications, and recruiter management.",
     imageCollection: [joblist, ai, searchfilter, optionfilter, reclog, manage, post],
     techStack: ["React.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "OpenAI API"],
     features: [
-      "Job listings with advanced multi-category filters.",
-      "AI-powered interview guidance chatbot integration.",
-      "Recruiter dashboard to manage candidates, post jobs, and track applications.",
-      "Candidate profile creator with PDF resume upload features."
+      "Job search with filters and AI guidance.",
+      "Recruiter dashboard for jobs and applications."
     ]
   },
   {

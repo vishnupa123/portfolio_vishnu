@@ -5,7 +5,7 @@ import Header from './components/Header';
 import Hero from './components/hero/Hero';
 import Bar from './components/bar/Bar';
 import About from './components/about/About';
-import Skills from './components/skills/Skills';
+import Services from './components/services/Services';
 import Projects from './components/projects/Projects';
 import Contact from './contact/Contact';
 import Footer from './components/footer/Footer';
@@ -30,7 +30,7 @@ const Home = () => (
       <Hero />
       <Bar />
       <About />
-      <Skills />
+      <Services />
       <Projects />
       <Contact />
     </main>

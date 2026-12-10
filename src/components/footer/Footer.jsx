@@ -10,7 +10,7 @@ import { MdOutlineEmail, MdPhone, MdLocationPin } from 'react-icons/md';
 const explore = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -53,9 +53,9 @@ const Footer = () => {
                 Vishnu<span className="text-aurora-teal">.</span>
               </span>
             </a>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-aurora-cream/60">
-              Full-stack developer and web instructor based in Trivandrum,
-              India. I build calm, crafted web experiences.
+            <p className="mt-5 max-w-xs font-small text-sm leading-relaxed text-aurora-cream/60">
+              Full-stack developer with 4+ years of experience, based in
+              Trivandrum, India. I build calm, crafted web experiences.
             </p>
 
             <div className="mt-6 flex items-center gap-2.5">
@@ -68,7 +68,7 @@ const Footer = () => {
                   aria-label={label}
                   className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-aurora-cream/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-aurora-teal/40 hover:text-aurora-teal"
                 >
-                  <Icon className="text-sm" />
+                  <Icon className="font-small text-sm" />
                 </a>
               ))}
             </div>
@@ -76,7 +76,7 @@ const Footer = () => {
 
           {/* Explore */}
           <div>
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-aurora-cream/40">
+            <h4 className="font-small text-[11px] font-semibold uppercase tracking-[0.2em] text-aurora-cream/40">
               Explore
             </h4>
             <ul className="mt-4 space-y-2.5">
@@ -84,7 +84,7 @@ const Footer = () => {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="group inline-flex items-center gap-1 text-sm text-aurora-cream/70 transition-colors hover:text-white"
+                    className="group inline-flex items-center gap-1 font-small text-sm text-aurora-cream/70 transition-colors hover:text-white"
                   >
                     {item.label}
                     <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -96,7 +96,7 @@ const Footer = () => {
 
           {/* Projects */}
           <div>
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-aurora-cream/40">
+            <h4 className="font-small text-[11px] font-semibold uppercase tracking-[0.2em] text-aurora-cream/40">
               Projects
             </h4>
             <ul className="mt-4 space-y-2.5">
@@ -106,7 +106,7 @@ const Footer = () => {
                     href={project.href}
                     target={project.external ? '_blank' : '_self'}
                     rel={project.external ? 'noopener noreferrer' : undefined}
-                    className="group inline-flex items-center gap-1 text-sm text-aurora-cream/70 transition-colors hover:text-white"
+                    className="group inline-flex items-center gap-1 font-small text-sm text-aurora-cream/70 transition-colors hover:text-white"
                   >
                     {project.label}
                     {project.external && (
@@ -120,10 +120,10 @@ const Footer = () => {
 
           {/* Contact */}
           <div>
-            <h4 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-aurora-cream/40">
+            <h4 className="font-small text-[11px] font-semibold uppercase tracking-[0.2em] text-aurora-cream/40">
               Contact
             </h4>
-            <ul className="mt-4 space-y-3 text-sm text-aurora-cream/70">
+            <ul className="mt-4 space-y-3 font-small text-sm text-aurora-cream/70">
               <li>
                 <a
                   href="mailto:vishnupanil999@gmail.com"
@@ -151,10 +151,10 @@ const Footer = () => {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-center sm:flex-row sm:text-left">
-          <p className="text-xs text-aurora-cream/50">
+          <p className="font-small text-xs text-aurora-cream/50">
             © {new Date().getFullYear()} Vishnu. All rights reserved.
           </p>
-          <p className="text-xs text-aurora-cream/40">
+          <p className="font-small text-xs text-aurora-cream/40">
             Built with React, Three.js &amp; Tailwind CSS.
           </p>
         </div>

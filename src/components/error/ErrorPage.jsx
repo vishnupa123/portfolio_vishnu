@@ -15,14 +15,14 @@ const ErrorPage = () => {
         <h1 className="mt-3 font-display text-2xl font-semibold text-aurora-ink">
           This page drifted away.
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-aurora-muted">
+        <p className="mt-2 font-small text-sm leading-relaxed text-aurora-muted">
           The link may be broken, or the page may have moved. Let&apos;s get you
           back to the portfolio.
         </p>
 
         <Link
           to="/"
-          className="group mt-7 inline-flex items-center gap-2 rounded-full bg-aurora-ink px-6 py-3 text-sm font-semibold text-aurora-cream transition-colors duration-300 hover:bg-aurora-violet"
+          className="group mt-7 inline-flex items-center gap-2 rounded-full bg-aurora-ink px-6 py-3 font-small text-sm font-semibold text-aurora-cream transition-colors duration-300 hover:bg-aurora-violet"
         >
           <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
           Back home

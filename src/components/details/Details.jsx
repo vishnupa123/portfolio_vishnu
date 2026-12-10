@@ -18,13 +18,13 @@ const Details = () => {
         <h1 className="relative font-display text-4xl font-semibold text-aurora-ink">
           No project data found
         </h1>
-        <p className="relative max-w-sm text-sm text-aurora-muted">
+        <p className="relative max-w-sm font-small text-sm text-aurora-muted">
           The project details are only available when you open a card from the
           portfolio.
         </p>
         <button
           onClick={() => navigate('/')}
-          className="relative inline-flex items-center gap-2 rounded-full bg-aurora-ink px-6 py-3 text-sm font-semibold text-aurora-cream"
+          className="relative inline-flex items-center gap-2 rounded-full bg-aurora-ink px-6 py-3 font-small text-sm font-semibold text-aurora-cream"
         >
           <ArrowLeft className="h-4 w-4" /> Back to portfolio
         </button>
@@ -44,7 +44,7 @@ const Details = () => {
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 pt-8 md:px-8">
         <button
           onClick={() => navigate('/')}
-          className="group inline-flex items-center gap-2 rounded-full border border-aurora-ink/10 bg-white/60 px-4 py-2 text-sm font-medium text-aurora-soft backdrop-blur transition-all duration-300 hover:border-aurora-violet/40 hover:text-aurora-violet"
+          className="group inline-flex items-center gap-2 rounded-full border border-aurora-ink/10 bg-white/60 px-4 py-2 font-small text-sm font-medium text-aurora-soft backdrop-blur transition-all duration-300 hover:border-aurora-violet/40 hover:text-aurora-violet"
         >
           <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
           Back to portfolio
@@ -65,7 +65,7 @@ const Details = () => {
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-aurora-ink/10 bg-white/55 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-aurora-soft backdrop-blur"
+              className="rounded-full border border-aurora-ink/10 bg-white/55 px-3 py-1 font-small text-[11px] font-semibold uppercase tracking-[0.1em] text-aurora-soft backdrop-blur"
             >
               {tech}
             </span>
@@ -75,7 +75,7 @@ const Details = () => {
         <h1 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight text-aurora-ink sm:text-5xl">
           {project.title}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-aurora-muted">
+        <p className="mt-4 max-w-2xl font-small text-sm leading-relaxed text-aurora-muted">
           {project.description}
         </p>
 
@@ -112,7 +112,7 @@ const Details = () => {
                   <ChevronRight className="h-5 w-5" />
                 </button>
 
-                <span className="absolute bottom-3 right-3 rounded-full bg-aurora-ink/70 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
+                <span className="absolute bottom-3 right-3 rounded-full bg-aurora-ink/70 px-3 py-1 font-small text-[11px] font-medium text-white backdrop-blur">
                   {currentIndex + 1} / {total}
                 </span>
               </div>
@@ -149,7 +149,7 @@ const Details = () => {
             </h2>
             <ul className="mt-4 space-y-3">
               {project.features.map((feature) => (
-                <li key={feature} className="flex gap-3 text-sm leading-relaxed text-aurora-muted">
+                <li key={feature} className="flex gap-3 font-small text-sm leading-relaxed text-aurora-muted">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-aurora-teal/15 text-aurora-teal">
                     <Check className="h-3 w-3" />
                   </span>
@@ -160,14 +160,14 @@ const Details = () => {
 
             {project.liveUrl && (
               <div className="mt-6 border-t border-aurora-ink/10 pt-5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-aurora-muted">
+                <p className="font-small text-[10px] font-semibold uppercase tracking-[0.18em] text-aurora-muted">
                   Try it yourself
                 </p>
                 <a
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-aurora-violet to-aurora-teal px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-aurora-violet/25 transition-shadow hover:shadow-aurora-violet/45"
+                  className="group mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-aurora-violet to-aurora-teal px-5 py-3 font-small text-sm font-semibold text-white shadow-lg shadow-aurora-violet/25 transition-shadow hover:shadow-aurora-violet/45"
                 >
                   Open live app
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
